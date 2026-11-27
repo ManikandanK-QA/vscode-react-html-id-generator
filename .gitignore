@@ -1,0 +1,14 @@
+# Build output
+node_modules/
+dist/
+out/
+*.vsix
+
+# Test artefacts
+.vscode-test/
+coverage/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,139 @@
+{
+    "name": "react-html-id-generator",
+    "displayName": "React & HTML ID Generator for VS Code",
+    "description": "Generate stable id / data-testid locators for React (JSX/TSX) and HTML elements in VS Code — one file or the whole workspace, with an editable review panel.",
+    "version": "1.0.0",
+    "publisher": "ManikandanK-QA",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other",
+        "Testing"
+    ],
+    "keywords": [
+        "id-generator",
+        "data-testid",
+        "locator",
+        "test-automation",
+        "testing",
+        "playwright",
+        "selenium",
+        "react",
+        "jsx",
+        "tsx",
+        "html",
+        "qa"
+    ],
+    "main": "./dist/extension.js",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/ManikandanK-QA/vscode-react-html-id-generator.git"
+    },
+    "bugs": {
+        "url": "https://github.com/ManikandanK-QA/vscode-react-html-id-generator/issues"
+    },
+    "homepage": "https://github.com/ManikandanK-QA/vscode-react-html-id-generator#readme",
+    "contributes": {
+        "commands": [
+            {
+                "command": "idgen.addIdsToCurrentReactFile",
+                "title": "Add Locators to Current React File",
+                "category": "ID Generator"
+            },
+            {
+                "command": "idgen.addIdsToCurrentHTMLFile",
+                "title": "Add Locators to Current HTML File",
+                "category": "ID Generator"
+            },
+            {
+                "command": "idgen.addIdsToAllReactFiles",
+                "title": "Add Locators to All React Files",
+                "category": "ID Generator"
+            },
+            {
+                "command": "idgen.addIdsToAllHTMLFiles",
+                "title": "Add Locators to All HTML Files",
+                "category": "ID Generator"
+            },
+            {
+                "command": "idgen.openPanel",
+                "title": "Open Locator Review Panel",
+                "category": "ID Generator"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "idgen.addIdsToCurrentReactFile",
+                    "when": "resourceExtname =~ /\\.(jsx|tsx)$/",
+                    "group": "navigation@90"
+                },
+                {
+                    "command": "idgen.addIdsToCurrentHTMLFile",
+                    "when": "resourceExtname =~ /\\.html?$/",
+                    "group": "navigation@90"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "idgen.addIdsToCurrentReactFile",
+                "key": "ctrl+alt+shift+r",
+                "mac": "cmd+alt+shift+r",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "idgen.addIdsToCurrentHTMLFile",
+                "key": "ctrl+alt+shift+h",
+                "mac": "cmd+alt+shift+h",
+                "when": "editorTextFocus"
+            }
+        ],
+        "configuration": {
+            "title": "React & HTML ID Generator",
+            "properties": {
+                "idgen.useDataTestId": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Add a `data-testid` attribute instead of `id`."
+                },
+                "idgen.idPrefix": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Prefix prepended to every generated locator, for example `test-`."
+                },
+                "idgen.maxIdLength": {
+                    "type": "number",
+                    "default": 60,
+                    "minimum": 20,
+                    "maximum": 120,
+                    "description": "Maximum length of a generated locator."
+                },
+                "idgen.skipCustomComponents": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Skip custom React components (PascalCase tags such as `<SubmitButton />`)."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "check": "tsc -p ./ --noEmit",
+        "test": "npm run compile && node --test test/*.test.js"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.30",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.4.5"
+    },
+    "dependencies": {
+        "domhandler": "^5.0.3",
+        "htmlparser2": "^10.0.0",
+        "ts-morph": "^26.0.0"
+    }
+}
