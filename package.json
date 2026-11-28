@@ -2,7 +2,7 @@
     "name": "react-html-id-generator",
     "displayName": "React & HTML ID Generator for VS Code",
     "description": "Generate stable id / data-testid locators for React (JSX/TSX) and HTML elements in VS Code — one file or the whole workspace, with an editable review panel.",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "publisher": "ManikandanK-QA",
     "license": "MIT",
     "engines": {
@@ -61,6 +61,16 @@
                 "command": "idgen.openPanel",
                 "title": "Open Locator Review Panel",
                 "category": "ID Generator"
+            },
+            {
+                "command": "idgen.exportLocators",
+                "title": "Export Locators (JSON + CSV)",
+                "category": "ID Generator"
+            },
+            {
+                "command": "idgen.generatePageObject",
+                "title": "Generate Playwright Page Object",
+                "category": "ID Generator"
             }
         ],
         "menus": {
@@ -115,6 +125,11 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Skip custom React components (PascalCase tags such as `<SubmitButton />`)."
+                },
+                "idgen.exportDirectory": {
+                    "type": "string",
+                    "default": ".idgen",
+                    "description": "Folder, relative to the workspace root, where exported locators are written."
                 }
             }
         }
@@ -124,11 +139,17 @@
         "compile": "tsc -p ./",
         "watch": "tsc -watch -p ./",
         "check": "tsc -p ./ --noEmit",
-        "test": "npm run compile && node --test test/*.test.js"
+        "test": "npm run test:unit",
+        "build:examples": "npm run compile && node scripts/build-examples.js",
+        "test:unit": "npm run compile && node --test test/*.test.js",
+        "test:e2e": "npm run compile && node test/e2e/runTest.js"
     },
     "devDependencies": {
         "@types/node": "^20.11.30",
         "@types/vscode": "^1.85.0",
+        "@vscode/test-electron": "^3.1.0",
+        "glob": "^11.0.0",
+        "mocha": "^10.8.2",
         "typescript": "^5.4.5"
     },
     "dependencies": {

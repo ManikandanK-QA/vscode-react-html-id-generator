@@ -1,0 +1,4 @@
+# Scratch workspace for the extension-host tests.
+# Files here are created and overwritten by test/e2e/suite/extension.test.js.
+*
+!.gitignore

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Product catalogue</title>
+</head>
+<body>
+  <header class="site-header" data-testid="header-site">
+    <a href="/" data-testid="a-shop">Shop</a>
+    <a href="/cart" data-testid="a-cart">Cart</a>
+  </header>
+
+  <main>
+    <form class="p-4 search-form" data-testid="form-search">
+      <input type="search" placeholder="Search products" data-testid="input-search-products">
+      <button type="submit" data-testid="button-search">Search</button>
+    </form>
+
+    <section class="product-grid" data-testid="section-product-grid">
+      <article class="product-card" data-testid="article-product-card">
+        <h2 data-testid="h2-blue-shirt">Blue shirt</h2>
+        <img src="/img/blue-shirt.png" alt="Blue shirt" data-testid="img-blue-shirt">
+        <button data-testid="button-add-to-cart">Add to cart</button>
+      </article>
+
+      <article class="product-card" data-testid="article-product-card-one">
+        <h2 data-testid="h2-red-scarf">Red scarf</h2>
+        <img src="/img/red-scarf.png" alt="Red scarf" data-testid="img-red-scarf">
+        <button data-testid="button-add-to-cart-one">Add to cart</button>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

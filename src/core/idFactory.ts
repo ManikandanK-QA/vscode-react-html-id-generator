@@ -19,7 +19,7 @@ const UTILITY_CLASS_PATTERNS: RegExp[] = [
 const DYNAMIC_TEXT = /\{|\$\{/;
 
 /** Tags that are purely presentational and never need a locator. */
-const SKIP_TAGS = new Set([
+export const SKIP_TAGS = new Set([
     'br', 'hr', 'wbr', 'col', 'colgroup', 'area', 'base', 'link',
     'meta', 'param', 'source', 'track', 'embed', 'html', 'head', 'body',
     'title', 'script', 'style', 'noscript', 'template',

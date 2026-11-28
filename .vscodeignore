@@ -1,5 +1,9 @@
 src/**
 test/**
+scripts/**
+examples/**
+.github/**
+.vscode-test/**
 tsconfig.json
 .gitignore
 package-lock.json
